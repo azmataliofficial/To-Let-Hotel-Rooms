@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feedback - To-Let Service 4U</title>
+    <style>
+        * {
+            padding: 0;
+            margin: 0;
+            box-sizing: border-box; /* Fixed: was border: border-box */
+            font-family: 'Times New Roman', Times, serif;
+        }
+
+        .nav {
+            background-color: #907420;
+            height: 15%;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            width: 150px;
+            height: 100px;
+            margin-left: 10px;
+        }
+
+        .logo h1 {
+            font-size: 50px;
+            text-align: center;
+            color: #654f0e;
+            margin-bottom: 0;
+        }
+
+        .logo p {
+            font-size: 25px;
+            text-align: center;
+            color: white;
+            line-height: 1;
+            margin-top: -5px;
+        }
+
+        .nav-links {
+            width: 40%;
+            display: flex;
+            justify-content: space-evenly;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            background-color: #e5bd39;
+            text-decoration: none;
+            padding: 8px 20px;
+            color: rgb(165, 94, 0);
+            border-radius: 5px;
+            margin: 5px;
+            transition: all 0.2s ease-in-out;
+        }
+
+        .nav-links a:hover {
+            background-color: #ffd341;
+            border-bottom: 3px solid rgb(0, 0, 0);
+            border-radius: 10px;
+        }
+
+        .nav-sigin {
+            width: 25%;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .nav-sigin a {
+            font-size: 15px;
+            text-decoration: none;
+            padding: 8px 15px;
+            margin: 5px;
+            color: rgb(255, 255, 255);
+            border-radius: 10px;
+            background-color: #b8962e;
+            transition: all 0.3s ease-in-out;
+        }
+
+        .nav-sigin a:hover {
+            background-color: #deb437;
+        }
+
+        .container1 {
+            max-width: 800px;
+            margin: 40px auto;
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        h2 {
+            text-align: center;
+            color: #654f0e;
+            font-size: 32px;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #907420;
+            padding-bottom: 15px;
+        }
+
+        label {
+            font-weight: bold;
+            display: block;
+            margin-top: 20px;
+            margin-bottom: 5px;
+            font-size: 16px;
+            color: #333;
+        }
+
+        input,
+        textarea,
+        select {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 5px;
+            border: 2px solid #bdc3c7;
+            border-radius: 5px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        input:focus,
+        textarea:focus,
+        select:focus {
+            border-color: #907420;
+            outline: none;
+        }
+
+        .ratings {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin: 10px 0;
+            padding: 10px;
+            background-color: #f9f9f9;
+            border-radius: 5px;
+        }
+
+        .ratings label {
+            display: inline;
+            margin: 0 5px 0 0;
+            font-weight: normal;
+        }
+
+        .ratings input[type="radio"] {
+            width: auto;
+            margin-right: 5px;
+        }
+
+        .submit-btn {
+            background-color: #b8962e;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            text-align: center;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 5px;
+            width: 100%;
+            margin-top: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease-in-out;
+        }
+
+        .submit-btn:hover {
+            background-color: #907420;
+            transform: translateY(-2px);
+        }
+
+        .footer {
+            background: #907420;
+            padding: 30px 20px;
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            color: white;
+            margin-top: 40px;
+        }
+
+        .footer div {
+            max-width: 300px;
+            margin-bottom: 20px;
+        }
+
+        .footer h3 {
+            border-bottom: 2px solid #555;
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+            color: white;
+        }
+
+        .footer ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer ul li {
+            margin: 8px 0;
+        }
+
+        .footer a {
+            color: #fff;
+            text-decoration: none;
+        }
+
+        .footer a:hover {
+            text-decoration: underline;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 10px;
+        }
+
+        .social-icons a {
+            font-size: 24px;
+        }
+
+        /* Responsive Design */
+        @media screen and (max-width: 992px) {
+            .nav {
+                flex-direction: column;
+                padding: 10px;
+            }
+            
+            .logo {
+                width: auto;
+                margin: 0 auto 10px;
+            }
+            
+            .nav-links, .nav-sigin {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .container1 {
+                width: 95%;
+                padding: 20px;
+            }
+        }
+
+        @media screen and (max-width: 576px) {
+            h2 {
+                font-size: 26px;
+            }
+            
+            .ratings {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="nav">
+        <div class="logo">
+            <h1>To-let</h1>
+            <p>Service 4U</p>
+        </div>
+        <div class="nav-links">
+            <a href="index.html">Welcome</a>
+            <a href="tolet about.html">About Info</a>
+            <a href="tolet post property.html">Search Property</a>
+            <a href="tolet feedback.html">Your Feedback</a>
+        </div>
+        <div class="nav-sigin">
+            <a href="tolet signin.html">Sign-In</a>
+            <a href="tolet signup.html">Sign-Up</a>
+            <a href="tolet property.html">Post Your Property</a>
+        </div>
+    </div>
+
+    <div class="container1">
+        <h2>To-Let Service 4U Feedback Form</h2>
+        <form id="feedbackForm" method="POST">
+            <label for="guestName">Guest Name:</label>
+            <input type="text" id="guestName" name="guestName" placeholder="Enter your full name" required>
+
+            <label for="roomNumber">Room No:</label>
+            <input type="text" id="roomNumber" name="roomNumber" placeholder="e.g., 101, 205" required>
+
+            <label for="checkin">Check-in Date:</label>
+            <input type="date" id="checkin" name="checkin" required>
+
+            <label for="checkout">Check-out Date:</label>
+            <input type="date" id="checkout" name="checkout" required>
+
+            <label>Front Desk Assistance:</label>
+            <div class="ratings">
+                <input type="radio" name="frontDesk" id="frontDeskExcellent" value="Excellent">
+                <label for="frontDeskExcellent">Excellent</label>
+                <input type="radio" name="frontDesk" id="frontDeskGood" value="Good">
+                <label for="frontDeskGood">Good</label>
+                <input type="radio" name="frontDesk" id="frontDeskAverage" value="Average">
+                <label for="frontDeskAverage">Average</label>
+                <input type="radio" name="frontDesk" id="frontDeskPoor" value="Poor">
+                <label for="frontDeskPoor">Poor</label>
+            </div>
+
+            <label>Housekeeping Service:</label>
+            <div class="ratings">
+                <input type="radio" name="housekeeping" id="hkExcellent" value="Excellent">
+                <label for="hkExcellent">Excellent</label>
+                <input type="radio" name="housekeeping" id="hkGood" value="Good">
+                <label for="hkGood">Good</label>
+                <input type="radio" name="housekeeping" id="hkAverage" value="Average">
+                <label for="hkAverage">Average</label>
+                <input type="radio" name="housekeeping" id="hkPoor" value="Poor">
+                <label for="hkPoor">Poor</label>
+            </div>
+
+            <label>Restaurant/Dining Experience:</label>
+            <div class="ratings">
+                <input type="radio" name="dining" id="diningExcellent" value="Excellent">
+                <label for="diningExcellent">Excellent</label>
+                <input type="radio" name="dining" id="diningGood" value="Good">
+                <label for="diningGood">Good</label>
+                <input type="radio" name="dining" id="diningAverage" value="Average">
+                <label for="diningAverage">Average</label>
+                <input type="radio" name="dining" id="diningPoor" value="Poor">
+                <label for="diningPoor">Poor</label>
+            </div>
+
+            <label>Cleanliness:</label>
+            <div class="ratings">
+                <input type="radio" name="cleanliness" id="cleanExcellent" value="Excellent">
+                <label for="cleanExcellent">Excellent</label>
+                <input type="radio" name="cleanliness" id="cleanGood" value="Good">
+                <label for="cleanGood">Good</label>
+                <input type="radio" name="cleanliness" id="cleanAverage" value="Average">
+                <label for="cleanAverage">Average</label>
+                <input type="radio" name="cleanliness" id="cleanPoor" value="Poor">
+                <label for="cleanPoor">Poor</label>
+            </div>
+
+            <label>Amenities:</label>
+            <div class="ratings">
+                <input type="radio" name="amenities" id="amenitiesExcellent" value="Excellent">
+                <label for="amenitiesExcellent">Excellent</label>
+                <input type="radio" name="amenities" id="amenitiesGood" value="Good">
+                <label for="amenitiesGood">Good</label>
+                <input type="radio" name="amenities" id="amenitiesAverage" value="Average">
+                <label for="amenitiesAverage">Average</label>
+                <input type="radio" name="amenities" id="amenitiesPoor" value="Poor">
+                <label for="amenitiesPoor">Poor</label>
+            </div>
+
+            <label>Pool/Fitness Center (if used):</label>
+            <div class="ratings">
+                <input type="radio" name="pool" id="poolExcellent" value="Excellent">
+                <label for="poolExcellent">Excellent</label>
+                <input type="radio" name="pool" id="poolGood" value="Good">
+                <label for="poolGood">Good</label>
+                <input type="radio" name="pool" id="poolAverage" value="Average">
+                <label for="poolAverage">Average</label>
+                <input type="radio" name="pool" id="poolPoor" value="Poor">
+                <label for="poolPoor">Poor</label>
+            </div>
+
+            <label for="comments">Additional Comments:</label>
+            <textarea id="comments" name="comments" rows="5" placeholder="Tell us about your experience..."></textarea>
+
+            <button type="submit" class="submit-btn">Submit Feedback</button>
+        </form>
+    </div>
+
+    <footer class="footer">
+        <div>
+            <h3>Company</h3>
+            <ul>
+                <li><a href="#">About Us</a></li>
+                <li><a href="#">Careers</a></li>
+                <li><a href="#">Services</a></li>
+                <li><a href="#">Contact Us</a></li>
+            </ul>
+        </div>
+        <div>
+            <h3>Resources</h3>
+            <ul>
+                <li><a href="#">Blog</a></li>
+                <li><a href="#">Help Center</a></li>
+                <li><a href="#">Privacy Policy</a></li>
+            </ul>
+        </div>
+        <div>
+            <h3>Connect With Us</h3>
+            <ul>
+                <li>Email: connect@example.com</li>
+                <li>Support: support@example.com</li>
+            </ul>
+            <div class="social-icons">
+                <a href="#" aria-label="Facebook">📘</a>
+                <a href="#" aria-label="LinkedIn">🔗</a>
+                <a href="#" aria-label="YouTube">▶️</a>
+                <a href="#" aria-label="Instagram">📷</a>
+            </div>
+        </div>
+    </footer>
+</body>
+
+</html>

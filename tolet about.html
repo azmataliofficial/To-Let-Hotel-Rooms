@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - To-Let Service 4U</title>
+    <style>
+        * {
+            padding: 0;
+            margin: 0;
+            box-sizing: border-box; /* Fixed: was border: border-box */
+            font-family: 'Times New Roman', Times, serif;
+        }
+
+        .nav {
+            background-color: #907420;
+            height: 15%;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            width: 150px;
+            height: 100px;
+            margin-left: 10px;
+        }
+
+        .logo h1 {
+            font-size: 50px;
+            text-align: center;
+            color: #654f0e;
+            margin-bottom: 0;
+        }
+
+        .logo p {
+            font-size: 25px;
+            text-align: center;
+            color: white;
+            line-height: 1;
+            margin-top: -5px;
+        }
+
+        .nav-links {
+            width: 40%;
+            display: flex;
+            justify-content: space-evenly;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            background-color: #e5bd39;
+            text-decoration: none;
+            padding: 8px 20px;
+            color: rgb(165, 94, 0);
+            border-radius: 5px;
+            margin: 5px;
+            transition: all 0.2s ease-in-out;
+        }
+
+        .nav-links a:hover {
+            background-color: #ffd341;
+            border-bottom: 3px solid rgb(0, 0, 0);
+            border-radius: 10px;
+        }
+
+        .nav-sigin {
+            width: 25%;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .nav-sigin a {
+            font-size: 15px;
+            text-decoration: none;
+            padding: 8px 15px;
+            margin: 5px;
+            color: rgb(255, 255, 255);
+            border-radius: 10px;
+            background-color: #b8962e;
+            transition: all 0.3s ease-in-out;
+        }
+
+        .nav-sigin a:hover {
+            background-color: #deb437;
+        }
+
+        /* About Tolet */
+        .about-cont {
+            background-color: #9c790f;
+            min-height: 500px;
+            width: 100%;
+            display: flex;
+            justify-content: space-evenly;
+            align-items: center;
+            padding: 40px;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+
+        .about-cont img {
+            width: 45%;
+            height: 450px;
+            border-radius: 20px;
+            border: solid white 2px;
+            object-fit: cover;
+        }
+
+        .about-para {
+            width: 45%;
+            padding: 20px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            color: white;
+        }
+
+        .about-para h1 {
+            color: #ffd700;
+            margin-bottom: 20px;
+            font-size: 36px;
+        }
+
+        .about-para p {
+            line-height: 1.8;
+            text-align: justify;
+        }
+
+        marquee {
+            padding: 15px 0;
+            background-color: #654f0e;
+            color: white;
+            font-weight: 700;
+            font-size: 18px;
+        }
+
+        .footer {
+            background: #907420;
+            padding: 30px 20px;
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            color: white;
+        }
+
+        .footer div {
+            max-width: 300px;
+            margin-bottom: 20px;
+        }
+
+        .footer h3 {
+            border-bottom: 2px solid #555;
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+            color: white;
+        }
+
+        .footer ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer ul li {
+            margin: 8px 0;
+        }
+
+        .footer a {
+            color: #fff;
+            text-decoration: none;
+        }
+
+        .footer a:hover {
+            text-decoration: underline;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 10px;
+        }
+
+        .social-icons a {
+            font-size: 24px;
+        }
+
+        /* Responsive Design */
+        @media screen and (max-width: 992px) {
+            .nav {
+                flex-direction: column;
+                padding: 10px;
+            }
+            
+            .logo {
+                width: auto;
+                margin: 0 auto 10px;
+            }
+            
+            .nav-links, .nav-sigin {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .about-cont {
+                flex-direction: column;
+                padding: 20px;
+            }
+            
+            .about-cont img,
+            .about-para {
+                width: 100%;
+            }
+            
+            .about-cont img {
+                height: 350px;
+            }
+        }
+
+        @media screen and (max-width: 576px) {
+            .about-para h1 {
+                font-size: 28px;
+            }
+            
+            .about-cont img {
+                height: 250px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="nav">
+        <div class="logo">
+            <h1>To-let</h1>
+            <p>Service 4U</p>
+        </div>
+        <div class="nav-links">
+            <a href="index.html">Welcome</a>
+            <a href="tolet about.html">About Info</a>
+            <a href="tolet post property.html">Search Property</a>
+            <a href="tolet feedback.html">Your Feedback</a>
+        </div>
+        <div class="nav-sigin">
+            <a href="tolet signin.html">Sign-In</a>
+            <a href="tolet signup.html">Sign-Up</a>
+            <a href="tolet property.html">Post Your Property</a>
+        </div>
+    </div>
+
+    <div class="about-cont">
+        <img src="https://images.pexels.com/photos/29497343/pexels-photo-29497343/free-photo-of-charming-strasbourg-half-timbered-buildings-by-river.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1"
+            alt="Beautiful riverside buildings in Strasbourg">
+        <div class="about-para">
+            <h1>To-let Service 4U</h1>
+            <p>Welcome to To-let Service 4U, your trusted partner in finding the perfect rental property. We are dedicated to connecting landlords with quality tenants and helping renters discover their ideal home. With years of experience in the property rental market, we understand that finding the right space is about more than just four walls—it's about finding a place where memories are made and lives are lived.</p>
+            <p>Our platform offers a seamless experience for both property owners and seekers. For landlords, we provide comprehensive tools to list, manage, and promote your properties to thousands of potential tenants. For renters, we offer an extensive database of verified properties with detailed information, high-quality images, and transparent pricing.</p>
+            <p>What sets us apart is our commitment to customer satisfaction, transparency, and innovation. We continuously update our platform with the latest features to make property rental hassle-free. From luxury apartments to cozy studios, commercial spaces to vacation rentals—we have something for everyone.</p>
+            <p>Join the To-let Service 4U family today and experience the difference that dedication, integrity, and excellence can make in your property journey.</p>
+        </div>
+    </div>
+
+    <marquee direction="left" behavior="scroll" scrollamount="5">
+        🏠 Experience seamless, reliable, and high-quality service tailored to your needs. We are committed to excellence, efficiency, and customer satisfaction. Your success is our priority—let's create something amazing together! 🏠
+    </marquee>
+
+    <footer class="footer">
+        <div>
+            <h3>Company</h3>
+            <ul>
+                <li><a href="#">About Us</a></li>
+                <li><a href="#">Careers</a></li>
+                <li><a href="#">Services</a></li>
+                <li><a href="#">Contact Us</a></li>
+            </ul>
+        </div>
+        <div>
+            <h3>Resources</h3>
+            <ul>
+                <li><a href="#">Blog</a></li>
+                <li><a href="#">Help Center</a></li>
+                <li><a href="#">Privacy Policy</a></li>
+            </ul>
+        </div>
+        <div>
+            <h3>Connect With Us</h3>
+            <ul>
+                <li>Email: connect@example.com</li>
+                <li>Support: support@example.com</li>
+            </ul>
+            <div class="social-icons">
+                <a href="#" aria-label="Facebook">📘</a>
+                <a href="#" aria-label="LinkedIn">🔗</a>
+                <a href="#" aria-label="YouTube">▶️</a>
+                <a href="#" aria-label="Instagram">📷</a>
+            </div>
+        </div>
+    </footer>
+</body>
+
+</html>

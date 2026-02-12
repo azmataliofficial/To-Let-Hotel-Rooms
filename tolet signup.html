@@ -1,0 +1,350 @@
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To-let Service 4U - Hotel Membership</title>
+    <style>
+        * {
+            padding: 0px;
+            margin: 0px;
+            box-sizing: border-box;
+            /* Fixed: changed 'border: border-box' to 'box-sizing: border-box' */
+            font-family: 'Times New Roman', Times, serif;
+        }
+
+        body,
+        html {
+            height: 100%;
+            width: 100%;
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .nav {
+            background-color: #907420;
+            height: 15%;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            /* Added for better responsiveness */
+        }
+
+        .logo {
+            width: 10%;
+            height: 100px;
+            margin-left: 10px;
+        }
+
+        .logo h1 {
+            font-size: 50px;
+            text-align: center;
+            color: #654f0e;
+            margin: 0;
+            /* Added to remove default margin */
+        }
+
+        .logo p {
+            font-size: 25px;
+            text-align: center;
+            color: white;
+            line-height: 5px;
+        }
+
+        .nav-links {
+            width: 40%;
+            margin-right: -290px;
+            /* Consider adjusting this negative margin */
+            height: 100%;
+            display: flex;
+            justify-content: space-evenly;
+            align-items: center;
+            flex-wrap: wrap;
+            /* Added for responsiveness */
+        }
+
+        .nav-links a {
+            background-color: #e5bd39;
+            text-decoration: none;
+            padding: 8px 20px;
+            color: rgb(165, 94, 0);
+            border-radius: 5px;
+            /* Added for smoother hover effect */
+        }
+
+        .nav-links a:hover {
+            background-color: #ffd341;
+            border-bottom: 3px solid rgb(0, 0, 0);
+            transition: all 0.2s ease-in-out;
+            border-radius: 10px;
+        }
+
+        .nav-sigin {
+            width: 25%;
+            height: 80%;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .nav-sigin a {
+            font-size: 15px;
+            text-decoration: none;
+            padding: 1.5% 4%;
+            margin-right: 5px;
+            color: rgb(255, 255, 255);
+            border-radius: 10px;
+            border: none;
+            background-color: #b8962e;
+        }
+
+        .nav-sigin a:hover {
+            transition: all 0.3s ease-in-out;
+            background-color: #deb437;
+        }
+
+        .cont-main {
+            font-family: 'Arial', sans-serif;
+            background-color: #9c790f;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex: 1;
+            /* Changed from height: 85% to flex: 1 for better layout */
+            padding: 20px;
+            /* Added for spacing on smaller screens */
+        }
+
+        .container {
+            background: #ffffff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            width: 350px;
+            max-width: 100%;
+            /* Added for responsiveness */
+        }
+
+        h2 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        label {
+            font-weight: bold;
+            display: block;
+            margin-top: 10px;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-top: 15px;
+        }
+
+        button:hover {
+            background: #0056b3;
+        }
+
+        .footer {
+            background: #907420;
+            padding: 20px;
+            /* Fixed: changed from 5px 20px for better spacing */
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            width: 100%;
+            /* Fixed: changed from 'width: auto' */
+            gap: 20px;
+            /* Added for spacing between footer sections */
+        }
+
+        .footer div {
+            max-width: 300px;
+            min-width: 200px;
+            /* Added for better responsiveness */
+        }
+
+        .footer h3 {
+            border-bottom: 2px solid #555;
+            padding-bottom: 10px;
+            color: white;
+            /* Added for better visibility */
+        }
+
+        .footer ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer ul li {
+            margin: 8px 0;
+        }
+
+        .footer a {
+            color: #fff;
+            text-decoration: none;
+        }
+
+        .footer a:hover {
+            text-decoration: underline;
+        }
+
+        .footer p {
+            /* Fixed: added for footer text */
+            color: #fff;
+            line-height: 1.5;
+            margin: 8px 0;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 10px;
+        }
+
+        .social-icons a {
+            font-size: 20px;
+            background: rgba(255, 255, 255, 0.2);
+            /* Added for better visibility */
+            padding: 5px 10px;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="nav">
+        <div class="logo">
+            <h1>To-let</h1>
+            <p>Service 4U</p>
+        </div>
+        <div class="nav-links">
+            <a href="index.html">Welcome</a>
+            <a href="tolet about.html">About Info</a>
+            <a href="tolet post property.html">Search Property</a>
+            <a href="tolet feedback.html">Your Feedback</a>
+        </div>
+        <div class="nav-sigin">
+            <a href="tolet signin.html">Sign-In</a>
+            <a href="tolet signup.html">Sign-Up</a>
+            <a href="tolet property.html">Post Your Property</a>
+        </div>
+    </div>
+
+    <div class="cont-main">
+        <div class="container">
+            <h2>Hotel Membership Registration</h2>
+            <form action="#" method="POST">
+                <label for="name">Full Name</label>
+                <input type="text" id="name" name="name" placeholder="Enter your full name" required>
+
+                <label for="email">Email Address</label>
+                <input type="email" id="email" name="email" placeholder="Enter your email" required>
+
+                <label for="phone">Phone Number</label>
+                <input type="tel" id="phone" name="phone" placeholder="Enter your phone number" required>
+
+                <label for="occupation">Occupation</label> <!-- Fixed: id spelling and for attribute -->
+                <input type="text" id="occupation" name="occupation" placeholder="Enter your Occupation" required>
+
+                <label for="location">Location</label> <!-- Added missing for attribute -->
+                <select id="location" name="location"> <!-- Added id and name attributes -->
+                    <option value="">Select Location</option> <!-- Added default option -->
+                    <option value="Jammu Kashmir">Jammu & Kashmir</option>
+                    <option value="Himachal Pradesh">Himachal Pradesh</option>
+                    <option value="Jharkhand">Jharkhand</option>
+                    <option value="Punjab">Punjab</option>
+                    <option value="Haryana">Haryana</option>
+                    <option value="Delhi">NCT of Delhi</option>
+                    <option value="Rajasthan">Rajasthan</option>
+                    <option>Uttar Pradesh</option>
+                    <option>Bihar</option>
+                    <option>Assam</option>
+                    <option>Tripura</option>
+                    <option>Mijoram</option>
+                    <option>Arunachal Pradesh</option>
+                    <option>Sikkim</option>
+                    <option>Udisa</option>
+                    <option>telangana</option>
+                    <option>Heydrabad</option>
+                    <option>Bangluru</option>
+                    <option>Karnataka</option>
+                    <option>Tamil Naidu</option>
+                    <option>Kerela</option>
+                    <option>Goa</option>
+                    <option>Mumbai</option>
+                    <option>Gujrat</option>
+                    <option>Madhiya Pradesh</option>
+                    <option>West Bengal</option>
+                </select>
+
+
+                <label for="membership">Membership Type</label>
+                <select id="membership" name="membership">
+                    <option value="silver">Silver</option>
+                    <option value="gold">Gold</option>
+                    <option value="platinum">Platinum</option>
+                </select>
+
+                <button type="submit">Register</button>
+            </form>
+        </div>
+    </div>
+    <footer class="footer">
+        <div>
+            <h3>Company</h3>
+            <ul>
+                <li><a href="#">About Us</a></li>
+                <li><a href="#">Careers</a></li>
+                <li><a href="#">Services</a></li>
+                <li><a href="#">Contact Us</a></li>
+            </ul>
+        </div>
+        <div>
+            <h3>Resources</h3>
+            <ul>
+                <li><a href="#">Blog</a></li>
+                <li><a href="#">Help Center</a></li>
+                <li><a href="#">Privacy Policy</a></li>
+            </ul>
+        </div>
+        <div>
+            <h3>Connect With Us</h3>
+            <ul>
+                <li>Email: connect@example.com</li>
+                <li>Support: support@example.com</li>
+            </ul>
+            <div class="social-icons">
+                <a href="#">🔵</a>
+                <a href="#">🔗</a>
+                <a href="#">▶️</a>
+                <a href="#">📸</a>
+            </div>
+        </div>
+</body>
+
+</html>

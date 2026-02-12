@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <title>Search Property - To-Let Service 4U</title>
+    <style>
+        * {
+            padding: 0;
+            margin: 0;
+            box-sizing: border-box; /* Fixed: was border: border-box */
+            font-family: 'Times New Roman', Times, serif;
+        }
+
+        .nav {
+            background-color: #907420;
+            height: 15%;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            width: 150px;
+            height: 100px;
+            margin-left: 10px;
+        }
+
+        .logo h1 {
+            font-size: 50px;
+            text-align: center;
+            color: #654f0e;
+            margin-bottom: 0;
+        }
+
+        .logo p {
+            font-size: 25px;
+            text-align: center;
+            color: white;
+            line-height: 1;
+            margin-top: -5px;
+        }
+
+        .nav-links {
+            width: 40%;
+            display: flex;
+            justify-content: space-evenly;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            background-color: #e5bd39;
+            text-decoration: none;
+            padding: 8px 20px;
+            color: rgb(165, 94, 0);
+            border-radius: 5px;
+            margin: 5px;
+            transition: all 0.2s ease-in-out;
+        }
+
+        .nav-links a:hover {
+            background-color: #ffd341;
+            border-bottom: 3px solid rgb(0, 0, 0);
+            border-radius: 10px;
+        }
+
+        .nav-sigin {
+            width: 25%;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .nav-sigin a {
+            font-size: 15px;
+            text-decoration: none;
+            padding: 8px 15px;
+            margin: 5px;
+            color: rgb(255, 255, 255);
+            border-radius: 10px;
+            background-color: #b8962e;
+            transition: all 0.3s ease-in-out;
+        }
+
+        .nav-sigin a:hover {
+            background-color: #deb437;
+        }
+
+        .container-fluid {
+            background-color: #f8f9fa;
+            padding: 30px;
+        }
+
+        .product-card {
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            padding: 15px;
+            background-color: #fff;
+            height: 100%;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 200px;
+            border-radius: 10px;
+            object-fit: cover;
+        }
+
+        .discount-badge {
+            background-color: red;
+            color: white;
+            padding: 5px 10px;
+            font-size: 14px;
+            border-radius: 5px;
+            display: inline-block;
+            margin: 10px 0;
+        }
+
+        .coupon-badge {
+            background-color: #4CAF50;
+            color: white;
+            padding: 5px 10px;
+            font-size: 14px;
+            border-radius: 5px;
+            display: inline-block;
+            margin: 5px 0;
+        }
+
+        .price {
+            font-size: 24px;
+            font-weight: bold;
+            color: #222;
+        }
+
+        .old-price {
+            text-decoration: line-through;
+            color: #888;
+            font-size: 16px;
+            margin-left: 10px;
+        }
+
+        .rating {
+            color: #ffc107;
+            font-size: 16px;
+        }
+
+        .cart {
+            background-color: #FFD814;
+            border: none;
+            padding: 12px;
+            width: 100%;
+            border-radius: 5px;
+            font-weight: bold;
+            margin-top: 10px;
+            transition: background-color 0.3s;
+        }
+
+        .cart:hover {
+            background-color: #F7CA00;
+        }
+
+        .footer {
+            background: #b8962e;
+            padding: 30px 20px;
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            color: white;
+            margin-top: 30px;
+        }
+
+        .footer div {
+            max-width: 300px;
+            margin-bottom: 20px;
+        }
+
+        .footer h3 {
+            border-bottom: 2px solid #555;
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+            color: white;
+        }
+
+        .footer ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer ul li {
+            margin: 8px 0;
+        }
+
+        .footer a {
+            color: #fff;
+            text-decoration: none;
+        }
+
+        .footer a:hover {
+            text-decoration: underline;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 10px;
+        }
+
+        .social-icons a {
+            font-size: 24px;
+        }
+
+        @media screen and (max-width: 992px) {
+            .nav {
+                flex-direction: column;
+                padding: 10px;
+            }
+            
+            .logo {
+                width: auto;
+                margin: 0 auto 10px;
+            }
+            
+            .nav-links, .nav-sigin {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="nav">
+        <div class="logo">
+            <h1>To-let</h1>
+            <p>Service 4U</p>
+        </div>
+        <div class="nav-links">
+            <a href="index.html">Welcome</a>
+            <a href="tolet about.html">About Info</a>
+            <a href="tolet post property.html">Search Property</a>
+            <a href="tolet feedback.html">Your Feedback</a>
+        </div>
+        <div class="nav-sigin">
+            <a href="tolet signin.html">Sign-In</a>
+            <a href="tolet signup.html">Sign-Up</a>
+            <a href="tolet property.html">Post Your Property</a>
+        </div>
+    </div>
+
+    <div class="container-fluid">
+        <h2 style="color: #654f0e; text-align: center; margin-bottom: 30px;">Featured Properties</h2>
+        
+        <!-- Row 1 -->
+        <div class="row g-4">
+            <div class="col-lg-3 col-md-6">
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://images.pexels.com/photos/262048/pexels-photo-262048.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1"
+                            alt="Modern Coffee Table">
+                    </div>
+                    <h5 class="mt-2">ABOUT SPACE Coffee Table - Portable Wooden Centre Table</h5>
+                    <div class="align-items-center">
+                        <span class="rating">⭐⭐⭐⭐☆</span> <span>(359 reviews)</span>
+                    </div>
+                    <p class="text-muted">100+ bought in past month</p>
+                    <span class="discount-badge">Limited time deal</span>
+                    <div class="mt-2">
+                        <span class="price">₹2,999</span>
+                        <span class="old-price">₹5,999</span>
+                        <span class="text-success">(50% off)</span>
+                    </div>
+                    <span class="coupon-badge">Save ₹150 with coupon</span>
+                    <p class="text-muted mt-2">FREE delivery as soon as <b>Wed, 19 Feb</b>, 7 am - 3 pm</p>
+                    <button class="cart">Buy Now</button>
+                </div>
+            </div>
+            
+            <div class="col-lg-3 col-md-6">
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://images.pexels.com/photos/189333/pexels-photo-189333.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2"
+                            alt="Modern Living Room Set">
+                    </div>
+                    <h5 class="mt-2">Luxury Living Room Set - Modern Furniture Collection</h5>
+                    <div class="align-items-center">
+                        <span class="rating">⭐⭐⭐⭐⭐</span> <span>(523 reviews)</span>
+                    </div>
+                    <p class="text-muted">500+ bought in past month</p>
+                    <span class="discount-badge">Limited time deal</span>
+                    <div class="mt-2">
+                        <span class="price">₹15,999</span>
+                        <span class="old-price">₹25,999</span>
+                        <span class="text-success">(38% off)</span>
+                    </div>
+                    <span class="coupon-badge">Save ₹500 with coupon</span>
+                    <p class="text-muted mt-2">FREE delivery as soon as <b>Thu, 20 Feb</b></p>
+                    <button class="cart">Buy Now</button>
+                </div>
+            </div>
+            
+            <div class="col-lg-3 col-md-6">
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://i.pinimg.com/736x/bf/cb/e4/bfcbe4844ca8f956281fa5b2e529332a.jpg"
+                            alt="Luxury Bedroom Set">
+                    </div>
+                    <h5 class="mt-2">Premium King Size Bed with Mattress - Wooden Frame</h5>
+                    <div class="align-items-center">
+                        <span class="rating">⭐⭐⭐⭐☆</span> <span>(278 reviews)</span>
+                    </div>
+                    <p class="text-muted">200+ bought in past month</p>
+                    <span class="discount-badge">Limited time deal</span>
+                    <div class="mt-2">
+                        <span class="price">₹22,999</span>
+                        <span class="old-price">₹35,999</span>
+                        <span class="text-success">(36% off)</span>
+                    </div>
+                    <span class="coupon-badge">Save ₹1,000 with coupon</span>
+                    <p class="text-muted mt-2">FREE delivery as soon as <b>Fri, 21 Feb</b></p>
+                    <button class="cart">Buy Now</button>
+                </div>
+            </div>
+            
+            <div class="col-lg-3 col-md-6">
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://images.pexels.com/photos/13813465/pexels-photo-13813465.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2"
+                            alt="Modern Kitchen">
+                    </div>
+                    <h5 class="mt-2">Modern Modular Kitchen Design - Premium Quality</h5>
+                    <div class="align-items-center">
+                        <span class="rating">⭐⭐⭐⭐☆</span> <span>(189 reviews)</span>
+                    </div>
+                    <p class="text-muted">50+ bought in past month</p>
+                    <span class="discount-badge">Limited time deal</span>
+                    <div class="mt-2">
+                        <span class="price">₹45,999</span>
+                        <span class="old-price">₹65,999</span>
+                        <span class="text-success">(30% off)</span>
+                    </div>
+                    <span class="coupon-badge">Save ₹2,000 with coupon</span>
+                    <p class="text-muted mt-2">FREE delivery as soon as <b>Mon, 24 Feb</b></p>
+                    <button class="cart">Buy Now</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Row 2 -->
+        <div class="row g-4 mt-4">
+            <div class="col-lg-3 col-md-6">
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://images.pexels.com/photos/27562195/pexels-photo-27562195/free-photo-of-residential-project-in-sulaymaniyah-city.png?auto=compress&cs=tinysrgb&w=600&lazy=load"
+                            alt="Residential Building">
+                    </div>
+                    <h5 class="mt-2">Luxury Apartment - 3BHK with Premium Amenities</h5>
+                    <div class="align-items-center">
+                        <span class="rating">⭐⭐⭐⭐⭐</span> <span>(156 reviews)</span>
+                    </div>
+                    <p class="text-muted">New Launch</p>
+                    <span class="discount-badge">Special Offer</span>
+                    <div class="mt-2">
+                        <span class="price">₹75,00,000</span>
+                        <span class="old-price">₹85,00,000</span>
+                        <span class="text-success">(12% off)</span>
+                    </div>
+                    <span class="coupon-badge">Save ₹1,00,000</span>
+                    <p class="text-muted mt-2">Ready to move | March 2026</p>
+                    <button class="cart">View Details</button>
+                </div>
+            </div>
+            
+            <div class="col-lg-3 col-md-6">
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://images.pexels.com/photos/7534540/pexels-photo-7534540.jpeg?auto=compress&cs=tinysrgb&w=600&lazy=load"
+                            alt="Modern Villa">
+                    </div>
+                    <h5 class="mt-2">Independent Villa - 4BHK with Garden & Pool</h5>
+                    <div class="align-items-center">
+                        <span class="rating">⭐⭐⭐⭐☆</span> <span>(89 reviews)</span>
+                    </div>
+                    <p class="text-muted">Premium Property</p>
+                    <span class="discount-badge">Festival Offer</span>
+                    <div class="mt-2">
+                        <span class="price">₹1,25,00,000</span>
+                        <span class="old-price">₹1,50,00,000</span>
+                        <span class="text-success">(17% off)</span>
+                    </div>
+                    <span class="coupon-badge">Save ₹5,00,000</span>
+                    <p class="text-muted mt-2">Ready to move | April 2026</p>
+                    <button class="cart">View Details</button>
+                </div>
+            </div>
+            
+            <div class="col-lg-3 col-md-6">
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://images.pexels.com/photos/6947269/pexels-photo-6947269.jpeg?auto=compress&cs=tinysrgb&w=600&lazy=load"
+                            alt="Commercial Space">
+                    </div>
+                    <h5 class="mt-2">Commercial Office Space - Prime Location</h5>
+                    <div class="align-items-center">
+                        <span class="rating">⭐⭐⭐⭐☆</span> <span>(67 reviews)</span>
+                    </div>
+                    <p class="text-muted">High Footfall Area</p>
+                    <span class="discount-badge">Business Deal</span>
+                    <div class="mt-2">
+                        <span class="price">₹95,00,000</span>
+                        <span class="old-price">₹1,10,00,000</span>
+                        <span class="text-success">(14% off)</span>
+                    </div>
+                    <span class="coupon-badge">Save ₹3,00,000</span>
+                    <p class="text-muted mt-2">Immediate Possession</p>
+                    <button class="cart">View Details</button>
+                </div>
+            </div>
+            
+            <div class="col-lg-3 col-md-6">
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://images.pexels.com/photos/20771843/pexels-photo-20771843/free-photo-of-bed-in-luxury-bedroom.jpeg?auto=compress&cs=tinysrgb&w=600&lazy=load"
+                            alt="Luxury Bedroom">
+                    </div>
+                    <h5 class="mt-2">Premium Hotel Room - 5 Star Luxury Suite</h5>
+                    <div class="align-items-center">
+                        <span class="rating">⭐⭐⭐⭐⭐</span> <span>(412 reviews)</span>
+                    </div>
+                    <p class="text-muted">Luxury Collection</p>
+                    <span class="discount-badge">Weekend Offer</span>
+                    <div class="mt-2">
+                        <span class="price">₹8,999</span>
+                        <span class="old-price">₹15,999</span>
+                        <span class="text-success">(44% off)</span>
+                    </div>
+                    <span class="coupon-badge">per night</span>
+                    <p class="text-muted mt-2">Free Breakfast & WiFi</p>
+                    <button class="cart">Book Now</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div>
+            <h3>Company</h3>
+            <ul>
+                <li><a href="#">About Us</a></li>
+                <li><a href="#">Careers</a></li>
+                <li><a href="#">Services</a></li>
+                <li><a href="#">Contact Us</a></li>
+            </ul>
+        </div>
+        <div>
+            <h3>Resources</h3>
+            <ul>
+                <li><a href="#">Blog</a></li>
+                <li><a href="#">Help Center</a></li>
+                <li><a href="#">Privacy Policy</a></li>
+            </ul>
+        </div>
+        <div>
+            <h3>Connect With Us</h3>
+            <ul>
+                <li>Email: connect@example.com</li>
+                <li>Support: support@example.com</li>
+            </ul>
+            <div class="social-icons">
+                <a href="#" aria-label="Facebook">📘</a>
+                <a href="#" aria-label="LinkedIn">🔗</a>
+                <a href="#" aria-label="YouTube">▶️</a>
+                <a href="#" aria-label="Instagram">📷</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+        crossorigin="anonymous"></script>
+</body>
+
+</html>

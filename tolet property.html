@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Post Property - To-Let Service 4U</title>
+    <style>
+        * {
+            padding: 0;
+            margin: 0;
+            box-sizing: border-box; /* Fixed: was border: border-box */
+            font-family: 'Times New Roman', Times, serif;
+        }
+
+        .nav {
+            background-color: #907420;
+            height: 15%;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            width: 150px;
+            height: 100px;
+            margin-left: 10px;
+        }
+
+        .logo h1 {
+            font-size: 50px;
+            text-align: center;
+            color: #654f0e;
+            margin-bottom: 0;
+        }
+
+        .logo p {
+            font-size: 25px;
+            text-align: center;
+            color: white;
+            line-height: 1;
+            margin-top: -5px;
+        }
+
+        .nav-links {
+            width: 40%;
+            display: flex;
+            justify-content: space-evenly;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            background-color: #e5bd39;
+            text-decoration: none;
+            padding: 8px 20px;
+            color: rgb(165, 94, 0);
+            border-radius: 5px;
+            margin: 5px;
+            transition: all 0.2s ease-in-out;
+        }
+
+        .nav-links a:hover {
+            background-color: #ffd341;
+            border-bottom: 3px solid rgb(0, 0, 0);
+            border-radius: 10px;
+        }
+
+        .nav-sigin {
+            width: 25%;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .nav-sigin a {
+            font-size: 15px;
+            text-decoration: none;
+            padding: 8px 15px;
+            margin: 5px;
+            color: rgb(255, 255, 255);
+            border-radius: 10px;
+            background-color: #b8962e;
+            transition: all 0.3s ease-in-out;
+        }
+
+        .nav-sigin a:hover {
+            background-color: #deb437;
+        }
+
+        .form-container {
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 30px;
+            background-color: white;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+            border-radius: 15px;
+        }
+
+        .form-container h2 {
+            color: #654f0e;
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 32px;
+        }
+
+        .form-container p {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 16px;
+        }
+
+        .form-container p a {
+            color: #907420;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .form-container p a:hover {
+            text-decoration: underline;
+        }
+
+        fieldset {
+            border: 2px solid #9c790f;
+            margin-bottom: 25px;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        legend {
+            font-weight: bold;
+            color: #9c790f;
+            padding: 0 15px;
+            font-size: 20px;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 5px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 15px;
+            transition: border-color 0.3s;
+        }
+
+        input:focus {
+            border-color: #907420;
+            outline: none;
+        }
+
+        input[type="file"] {
+            padding: 10px;
+            background-color: #f8f9fa;
+        }
+
+        button {
+            background-color: #654f0e;
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 18px;
+            font-weight: bold;
+            width: 100%;
+            transition: background-color 0.3s, transform 0.3s;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background-color: #907420;
+            transform: translateY(-2px);
+        }
+
+        .footer {
+            background: #907420;
+            padding: 30px 20px;
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            color: white;
+            margin-top: 50px;
+        }
+
+        .footer div {
+            max-width: 300px;
+            margin-bottom: 20px;
+        }
+
+        .footer h3 {
+            border-bottom: 2px solid #555;
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+            color: white;
+        }
+
+        .footer ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer ul li {
+            margin: 8px 0;
+        }
+
+        .footer a {
+            color: #fff;
+            text-decoration: none;
+        }
+
+        .footer a:hover {
+            text-decoration: underline;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 10px;
+        }
+
+        .social-icons a {
+            font-size: 24px;
+        }
+
+        @media screen and (max-width: 992px) {
+            .nav {
+                flex-direction: column;
+                padding: 10px;
+            }
+            
+            .logo {
+                width: auto;
+                margin: 0 auto 10px;
+            }
+            
+            .nav-links, .nav-sigin {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .form-container {
+                width: 95%;
+                padding: 20px;
+            }
+        }
+
+        @media screen and (max-width: 576px) {
+            .form-container h2 {
+                font-size: 26px;
+            }
+            
+            legend {
+                font-size: 18px;
+            }
+            
+            fieldset {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="nav">
+        <div class="logo">
+            <h1>To-let</h1>
+            <p>Service 4U</p>
+        </div>
+        <div class="nav-links">
+            <a href="index.html">Welcome</a>
+            <a href="tolet about.html">About Info</a>
+            <a href="tolet post property.html">Search Property</a>
+            <a href="tolet feedback.html">Your Feedback</a>
+        </div>
+        <div class="nav-sigin">
+            <a href="tolet signin.html">Sign-In</a>
+            <a href="tolet signup.html">Sign-Up</a>
+            <a href="tolet property.html">Post Your Property</a>
+        </div>
+    </div>
+
+    <section class="form-container">
+        <h2>Post your property today and rent it fast with To-let Service 4U!</h2>
+        <p>Already a member? <a href="tolet signin.html">Log in to your account</a></p>
+
+        <form id="propertyForm" method="POST" enctype="multipart/form-data">
+            <fieldset>
+                <legend>Contact Information</legend>
+                
+                <label for="fname">First Name:</label>
+                <input type="text" id="fname" name="fname" placeholder="Enter your first name" required>
+
+                <label for="lname">Last Name:</label>
+                <input type="text" id="lname" name="lname" placeholder="Enter your last name" required>
+
+                <label for="tel">Phone Number:</label>
+                <input type="tel" id="tel" name="tel" placeholder="Enter your 10-digit mobile number" pattern="[0-9]{10}" title="Please enter a valid 10-digit phone number" required>
+
+                <label for="email">Email Address:</label>
+                <input type="email" id="email" name="email" placeholder="Enter your email address" required>
+            </fieldset>
+
+            <fieldset>
+                <legend>Property Information</legend>
+                
+                <label for="propertyType">Property Type:</label>
+                <input type="text" id="propertyType" name="propertyType" placeholder="e.g., Apartment, Villa, Office, Shop" required>
+
+                <label for="image">Upload Property Images:</label>
+                <input type="file" id="image" name="image" accept="image/*" multiple required>
+
+                <label for="charge">Monthly Rent/Price:</label>
+                <input type="text" id="charge" name="charge" placeholder="e.g., ₹15,000 or ₹50,00,000" required>
+
+                <label for="address">Property Street Address:</label>
+                <input type="text" id="address" name="address" placeholder="House/Shop No., Building Name, Street" required>
+
+                <label for="city">City:</label>
+                <input type="text" id="city" name="city" placeholder="Enter city name" required>
+
+                <label for="state">State:</label>
+                <input type="text" id="state" name="state" placeholder="Enter state name" required>
+                
+                <label for="bhk">BHK Type:</label>
+                <input type="text" id="bhk" name="bhk" placeholder="e.g., 1BHK, 2BHK, 3BHK, 4BHK">
+                
+                <label for="area">Area (sq.ft):</label>
+                <input type="text" id="area" name="area" placeholder="e.g., 1200 sq.ft">
+            </fieldset>
+
+            <button type="submit">Submit Property</button>
+        </form>
+    </section>
+
+    <footer class="footer">
+        <div>
+            <h3>Company</h3>
+            <ul>
+                <li><a href="#">About Us</a></li>
+                <li><a href="#">Careers</a></li>
+                <li><a href="#">Services</a></li>
+                <li><a href="#">Contact Us</a></li>
+            </ul>
+        </div>
+        <div>
+            <h3>Resources</h3>
+            <ul>
+                <li><a href="#">Blog</a></li>
+                <li><a href="#">Help Center</a></li>
+                <li><a href="#">Privacy Policy</a></li>
+            </ul>
+        </div>
+        <div>
+            <h3>Connect With Us</h3>
+            <ul>
+                <li>Email: connect@example.com</li>
+                <li>Support: support@example.com</li>
+            </ul>
+            <div class="social-icons">
+                <a href="#" aria-label="Facebook">📘</a>
+                <a href="#" aria-label="LinkedIn">🔗</a>
+                <a href="#" aria-label="YouTube">▶️</a>
+                <a href="#" aria-label="Instagram">📷</a>
+            </div>
+        </div>
+    </footer>
+</body>
+
+</html>
